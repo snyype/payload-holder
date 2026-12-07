@@ -56,6 +56,10 @@ func main() {
 		sshAskpass(os.Args[1]) // ssh asking for a password during "payload ssh"
 		return
 	}
+	if len(os.Args) > 1 && os.Args[1] == completeArg {
+		completeCmd(os.Args[2:]) // the shell asking for tab completions: quiet and quick
+		return
+	}
 	initTerminal()
 
 	dir := storeDir()
@@ -115,6 +119,8 @@ func main() {
 		fmt.Print(aiGuide())
 	case "changelog":
 		changelogCmd(os.Args[2:])
+	case "completion":
+		completionCmd(os.Args[2:])
 	case "version", "--version", "-v":
 		fmt.Println(version)
 	case "-h", "--help", "help":
@@ -178,7 +184,8 @@ func usage() {
 		{"payload settings set-name <n>", "set the name others see in payload clients"},
 		{"payload settings smtp", "set up email for reset codes (Mailtrap API token, or any SMTP server)"},
 		{"payload settings smtp test", "send a test email (also: smtp status, smtp remove)"},
-		{"payload setup", "create the settings file if missing and refresh README.md"},
+		{"payload setup", "create the settings file if missing, refresh README.md, add tab completion"},
+		{"payload completion install", "add tab completion (payload ssh a<tab>) to bash, zsh and PowerShell"},
 		{"payload ai", "print the guide for AI assistants (markdown)"},
 		{"payload version", "print the installed version"},
 		{"payload changelog [version]", "print what changed in each release"},

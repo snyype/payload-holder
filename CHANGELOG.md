@@ -3,6 +3,15 @@
 Every release has a section here; the release build publishes it as the GitHub release notes and
 `payload doctor` shows it under "What's new" before updating. `payload changelog` prints this file.
 
+## v2.12.0 — 2026-12-08
+
+- **Tab completion for `payload ssh`** in bash, zsh and PowerShell: `payload ssh a<tab>` offers the
+  folders and logins starting with `a`, and a login's own name matches in any folder —
+  `payload ssh amy<tab>` becomes `payload ssh clients/amy/amyserver-01`. `folder/<tab>` lists what is
+  inside, and subcommands complete too. Installing or updating adds it to `~/.bashrc`, `~/.zshrc` and
+  your PowerShell profile (or run `payload completion install`); open a new terminal to use it.
+  Nothing completes while payload is locked.
+
 ## v2.11.0 — 2026-11-20
 
 - **Forgot the master password? `payload ssh forgot`** emails a one-time 6-digit reset code to the
