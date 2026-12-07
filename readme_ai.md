@@ -80,7 +80,8 @@ cannot be empty, `.` or `..`, or contain any of `/ \ : * ? " < > |`.
 | `payload settings` | Print the settings file path | yes |
 | `payload settings name` | Print the name other computers see (settings `"name"`, else the computer name) | yes |
 | `payload settings set-name <name>` | Set that name (saved as `"name"` in settings.json) | yes |
-| `payload setup` | Create `customization/settings.json` if missing and rewrite this README | yes |
+| `payload setup` | Create `customization/settings.json` if missing, rewrite this README, add tab completion to shell profiles | yes |
+| `payload completion bash\|zsh\|powershell\|install` | Print the tab-completion script for a shell, or add it to the bash/zsh/PowerShell profiles; `payload ssh <tab>` completes login paths (not while locked) | yes |
 | `payload ai` | Print this guide (markdown) | yes |
 | `payload version` | Print the version | yes |
 | `payload changelog [version]` | Print the release history built into this binary (markdown when piped), or one version's section | yes |

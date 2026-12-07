@@ -50,7 +50,8 @@ payload sync                show the sync setup
 payload path     print the storage folder
 payload settings print the key-bindings settings file path
 payload settings set-name <name>   set the name others see in payload clients (payload settings name prints it)
-payload setup    create the settings file if missing and refresh the AI README
+payload setup    create the settings file if missing, refresh the AI README, add tab completion
+payload completion install   add tab completion (payload ssh a<tab>) to bash, zsh and PowerShell
 payload ai       print the guide for AI assistants (markdown)
 payload version  print the installed version
 payload changelog [version]   print what changed in each release (built in, works offline)
@@ -207,6 +208,15 @@ one. `payload ssh` opens a search list of every login, fzf-style:
 ▌ 3  🏦 folder2/online-mst01
   4  🏦 folder2/online-mst02
 ```
+
+**Tab completion.** In bash, zsh and PowerShell, tab completes logins after `payload ssh` (and
+`payload ssh show`): `payload ssh a<tab>` offers the folders and logins starting with `a`, and a
+login's own name matches in any folder — `payload ssh amy<tab>` becomes `payload ssh clients/amy/amyserver-01`.
+`folder/<tab>` lists what is inside; subcommands (`new`, `table`, `list`…) complete too. The installer
+and `payload setup` add it to `~/.bashrc`, `~/.zshrc` and your PowerShell profile; run
+`payload completion install` to add it yourself (or `payload completion bash|zsh|powershell` to print
+the script). PowerShell only loads profiles when its execution policy allows scripts:
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. Nothing completes while payload is locked.
 
 Each login has a fixed number (shown first) and its client's icon. Type to filter (fuzzy;
 space-separated terms must all match, or type a login's number), ↑/↓ (or ctrl+p/ctrl+n, tab) to

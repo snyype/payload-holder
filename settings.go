@@ -194,6 +194,7 @@ func setup() {
 		fail("could not write %s: %v", readme, err)
 	}
 	success("Wrote %s", readme)
+	installCompletion(false)
 
 	// The installer and updates run setup with the new binary, so this is where a missing bundled
 	// curl gets added. A dev build has no release of its own to take it from.
